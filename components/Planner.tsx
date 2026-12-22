@@ -171,11 +171,21 @@ export default function Planner() {
     recordArrival(trip.id, onTime, plan === trip.plan ? undefined : plan);
     clearPushOpened(trip.id);
     void cancelArrivalReminder(trip.id);
-    // 홈에서 눌렀을 때도 그 안내 화면에서 얼럿이 뜨도록 연다.
-    setActiveId(trip.id);
-    setEditing(false);
+    // 홈에서 눌렀을 때도, 출발 안내 화면에서 눌렀을 때와 같은 "도착 기록 완료" 얼럿을 그 자리에서 띄운다.
     setArrivedAlert(true);
   };
+  const closeArrivedAlert = () => {
+    setArrivedAlert(false);
+    // 그려진 길을 볼 수 있게 로드맵으로 간다.
+    router.push("/roadmap");
+  };
+  const arrivedAlertPanel = arrivedAlert ? (
+    <AlertPanel title="도착 기록 완료" description="로드맵에 그려진 길을 확인해보세요" onClose={closeArrivedAlert}>
+      <Button size="lg" autoFocus onClick={closeArrivedAlert}>
+        확인
+      </Button>
+    </AlertPanel>
+  ) : null;
   // 외출을 예약해 둔 안내(가까운 순). 홈 상단에 작은 배너로 보여 주고, 누르면 그 출발 안내 화면을 다시 연다.
   const reservedTrips = trips
     .filter((t) => t.reservedLeaveAt && !t.departedAt && t.status === "planned")
@@ -529,11 +539,6 @@ export default function Planner() {
       amplitude.track("Departure Reservation Canceled");
     };
     const arrive = (plan: Plan, onTime: boolean) => arriveTrip(current, plan, onTime);
-    const closeArrivedAlert = () => {
-      setArrivedAlert(false);
-      // 그려진 길을 볼 수 있게 로드맵으로 간다.
-      router.push("/roadmap");
-    };
 
     return (
       <main className="fade-in -mb-[23px]">
@@ -651,17 +656,7 @@ export default function Planner() {
           </AlertPanel>
         )}
 
-        {arrivedAlert && (
-          <AlertPanel
-            title="도착 기록 완료"
-            description="로드맵에 그려진 길을 확인해보세요"
-            onClose={closeArrivedAlert}
-          >
-            <Button size="lg" autoFocus onClick={closeArrivedAlert}>
-              확인
-            </Button>
-          </AlertPanel>
-        )}
+        {arrivedAlertPanel}
       </main>
     );
   }
@@ -693,6 +688,7 @@ export default function Planner() {
           />
         </div>
 
+        {arrivedAlertPanel}
         {missedConfirm && (
           <AlertPanel description="현재 위치를 기준으로 경로를 재안내해요.">
             <Button variant="secondary" size="lg" onClick={() => setMissedConfirm(false)}>
@@ -850,6 +846,8 @@ export default function Planner() {
           {loading ? "실제 시간표 확인 중…" : "나갈 시각 알아보기"}
         </Button>
       </form>
+      {/* 홈의 이동 중 카드에서 도착을 기록하면 이동 중 카드가 사라지므로, 이 화면에서도 같은 얼럿을 띄운다. */}
+      {arrivedAlertPanel}
     </main>
   );
 }
