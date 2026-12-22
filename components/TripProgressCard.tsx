@@ -121,7 +121,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
               <ProgressPoint />
             </div>
           </div>
-          <div className="mt-2 flex justify-between text-caption text-muted-foreground">
+          <div className="mt-[5px] flex justify-between text-caption text-muted-foreground">
             <span>{fmt(leaveAt)} 출발</span>
             {remainMin !== null && <span className="font-medium text-brand">{remainMin > 0 ? `도착까지 ${remainMin}분` : "곧 도착해요"}</span>}
             <span>{fmt(arriveAt)} 도착</span>
