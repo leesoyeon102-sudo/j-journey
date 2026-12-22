@@ -41,29 +41,31 @@ const WALK_POSES: string[][] = [
 ];
 
 function Walker({ className, still }: { className?: string; still?: boolean }) {
+  if (still) {
+    // 도착해서 멈출 때: 옆모습이 아니라 정면으로 선다. 둥근 머리, 어깨가 둥근 몸통, 몸 옆에 내려온 두 팔, 나란한 두 다리의 꽉 찬 픽토그램.
+    return (
+      <svg viewBox="13 9 33 78" className={className} fill="currentColor" aria-hidden="true">
+        <circle cx="29.5" cy="16.3" r="6.2" />
+        <rect x="15" y="24" width="29" height="12" rx="4.5" />
+        <rect x="21.5" y="24" width="16" height="30" rx="1" />
+        <rect x="15" y="26" width="5.5" height="28" rx="2.7" />
+        <rect x="38.5" y="26" width="5.5" height="28" rx="2.7" />
+        <rect x="21.5" y="50" width="7.2" height="35" rx="3" />
+        <rect x="30.3" y="50" width="7.2" height="35" rx="3" />
+      </svg>
+    );
+  }
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {still ? (
-        // 도착해서 멈출 때: 옆모습이 아니라 정면으로 선다.
-        <g>
-          <circle cx="12" cy="4" r="2.6" fill="currentColor" stroke="none" />
-          <line x1="12" y1="8" x2="12" y2="14" />
-          <polyline points="12,8.5 9,12 8,15.5" />
-          <polyline points="12,8.5 15,12 16,15.5" />
-          <polyline points="12,14 10,18 9.5,22" />
-          <polyline points="12,14 14,18 14.5,22" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {WALK_POSES.map((limbs, i) => (
+        <g key={i} className={`walk-pose walk-pose-${i}`}>
+          <circle cx="12.5" cy="3.8" r="3" fill="currentColor" stroke="none" />
+          <line x1="12" y1="9" x2="12" y2="14" strokeWidth={5.5} />
+          {limbs.map((pts, j) => (
+            <polyline key={j} points={pts} />
+          ))}
         </g>
-      ) : (
-        WALK_POSES.map((limbs, i) => (
-          <g key={i} className={`walk-pose walk-pose-${i}`}>
-            <circle cx="12.5" cy="4" r="2.6" fill="currentColor" stroke="none" />
-            <line x1="12" y1="8" x2="12" y2="14" />
-            {limbs.map((pts, j) => (
-              <polyline key={j} points={pts} />
-            ))}
-          </g>
-        ))
-      )}
+      ))}
     </svg>
   );
 }
@@ -150,10 +152,12 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
                 style={{ width: pct }}
               />
               <div
-                className="absolute bottom-full mb-1 -translate-x-1/2 text-brand transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+                className="absolute bottom-full mb-1 -translate-x-1/2 transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
                 style={{ left: `clamp(15px, ${pct}, calc(100% - 15px))` }}
               >
-                <Walker className="size-[30px]" still={arrivable} />
+                {/* 레퍼런스처럼 픽토그램 뒤에서 은은하게 빛난다 */}
+                <span aria-hidden="true" className="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-pill bg-brand/40 blur-lg" />
+                <Walker className="relative size-[30px] text-brand" still={arrivable} />
               </div>
             </div>
           </div>
