@@ -16,12 +16,12 @@ export default function DepartureTimeCard({ depart, arrive, lateMin }: Props) {
       <div className="glass-strong flex w-full items-center justify-center gap-6 rounded-nav px-4 py-5 text-center">
         <div>
           <p className="text-caption text-muted-foreground">출발</p>
-          <p className="text-time font-bold text-brand">{depart}</p>
+          <p className="mt-[5px] text-time font-bold text-brand">{depart}</p>
         </div>
         <ArrowRightIcon aria-hidden className="size-5 text-placeholder" strokeWidth={1.5} />
         <div>
           <p className="text-caption text-muted-foreground">도착</p>
-          <p className="text-time font-bold text-on-surface">{arrive}</p>
+          <p className="mt-[5px] text-time font-bold text-on-surface">{arrive}</p>
         </div>
       </div>
       {lateMin !== undefined && lateMin > 0 && <Badge variant="accent">{lateMin}분 늦어요</Badge>}

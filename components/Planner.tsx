@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { SettingsIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import AlertPanel from "@/components/AlertPanel";
@@ -861,9 +862,11 @@ const PlanView = memo(function PlanView({ plan, delta = 0 }: { plan: Plan; delta
       <section className="px-5 pb-[26px]">
         {/* 추천이 아닌 안에서만: 추천과 출발 시각이 얼마나 다른지 */}
         {delta !== 0 && (
-          <p className="mb-2 text-center text-caption text-muted-foreground">
-            {delta > 0 ? `추천보다 ${delta}분 일찍 나가야 해요` : `추천보다 ${-delta}분 늦게 나가도 돼요`}
-          </p>
+          <div className="mb-3 flex justify-center">
+            <Badge variant="accent">
+              {delta > 0 ? `추천보다 ${delta}분 일찍 나가야 해요` : `추천보다 ${-delta}분 늦게 나가도 돼요`}
+            </Badge>
+          </div>
         )}
         {/* 놓쳐서 지금 위치에서 다시 찾은 안은 출발 자리에 "지금". 약속에 늦을 때만 태그로 알린다. */}
         <DepartureTimeCard
