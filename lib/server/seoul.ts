@@ -29,15 +29,7 @@ async function fetchDirection(key: string, code: string, week: string, inout: st
   return (body.row ?? []) as ApiRow[];
 }
 
-async function loadStation(key: string, code: string, day: DayType): Promise<TtRow[]> {
-  const week = WEEK_TAG[day];
-  const file = path.join(CACHE_DIR, `${week}-${code}.json`);
-  try {
-    const info = await stat(file);
-    if (Date.now() - info.mtimeMs < TTL) return JSON.parse(await readFile(file, "utf8"));
-  } catch {
-    // 캐시 없음
-  }
+async function downloadStation(key: string, code: string, week: string, file: string): Promise<TtRow[]> {
   const [up, down] = await Promise.all([
     fetchDirection(key, code, week, "1"),
     fetchDirection(key, code, week, "2"),
@@ -54,6 +46,23 @@ async function loadStation(key: string, code: string, day: DayType): Promise<TtR
     // 읽기 전용 환경에서는 메모리 캐시만 사용
   }
   return rows;
+}
+
+async function loadStation(key: string, code: string, day: DayType): Promise<TtRow[]> {
+  const week = WEEK_TAG[day];
+  const file = path.join(CACHE_DIR, `${week}-${code}.json`);
+  try {
+    const info = await stat(file);
+    const rows = JSON.parse(await readFile(file, "utf8")) as TtRow[];
+    if (Date.now() - info.mtimeMs >= TTL) {
+      // 유효기간이 지났어도 기다리지 않고 저장본을 바로 쓴다. (시간표는 자주 바뀌지 않는다) 새 시간표는 뒤에서 받아 둔다.
+      void downloadStation(key, code, week, file).catch(() => {});
+    }
+    return rows;
+  } catch {
+    // 저장본 없음
+  }
+  return downloadStation(key, code, week, file);
 }
 
 /** 필요한 역들의 시간표를 받아 조회 객체로 만든다. 받지 못한 역은 빠지고, 그 구간은 예상으로 대체된다. */
