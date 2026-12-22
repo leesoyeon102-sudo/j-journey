@@ -31,7 +31,7 @@ interface Props {
 /** 진행 지점: 브랜드 파랑 원 안에 길 안내 화살표(▲)를 넣고, 바깥에 옅은 테두리 원이 감싼다. 막대는 오른쪽으로 차오르므로 화살표는 오른쪽을 가리킨다. */
 function ProgressPoint() {
   return (
-    <span className="relative flex size-10 items-center justify-center" aria-hidden="true">
+    <span className="relative flex size-[34px] items-center justify-center" aria-hidden="true">
       {/* 레퍼런스처럼 바깥으로 번지며 옅어지는 빛 → 퍼지는 원 → 꽉 찬 원 */}
       <span className="absolute inset-0 rounded-pill bg-radial from-brand/30 to-brand/0" />
       {/* 이동중 초록 점에 쓰던 퍼지는 모션을 그대로 쓴다 */}
