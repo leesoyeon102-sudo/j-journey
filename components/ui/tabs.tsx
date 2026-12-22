@@ -10,7 +10,7 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
 }
 
 /**
- * 탭 줄. muted 알약 트랙 위에서, 고른 탭 뒤의 흰 알약이 옆 탭으로 미끄러진다.
+ * 탭 줄. 아래에 `border` 선이 깔리고, 고른 탭 아래의 `primary` 밑줄이 옆 탭으로 미끄러진다.
  * 알약 위치는 활성 탭(`data-state=active`)을 재서 정하므로 탭 개수와 상관없이 쓴다.
  */
 function TabsList({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
@@ -39,13 +39,13 @@ function TabsList({ className, children, ...props }: React.ComponentProps<typeof
     <TabsPrimitive.List
       ref={list}
       data-slot="tabs-list"
-      className={cn("relative inline-flex w-full items-center rounded-pill bg-muted p-1", className)}
+      className={cn("relative inline-flex w-full items-center border-b border-border", className)}
       {...props}
     >
       {pill && (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-1 left-0 rounded-pill bg-surface transition-[transform,width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+          className="pointer-events-none absolute bottom-[-1px] left-0 h-0.5 rounded-pill bg-primary transition-[transform,width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
           style={{ width: pill.width, transform: `translateX(${pill.left}px)` }}
         />
       )}
@@ -60,7 +60,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative h-10 flex-1 whitespace-nowrap rounded-pill text-label font-medium text-placeholder [-webkit-text-stroke:0.3px] transition-colors duration-(--motion-duration-fast) focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 data-[state=active]:text-on-surface",
+        "relative h-11 flex-1 whitespace-nowrap text-label font-medium text-placeholder [-webkit-text-stroke:0.3px] transition-colors duration-(--motion-duration-fast) focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 data-[state=active]:text-on-surface",
         className,
       )}
       {...props}

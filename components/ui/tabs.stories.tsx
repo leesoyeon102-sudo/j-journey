@@ -57,7 +57,7 @@ export const Disabled: Story = {
   },
 }
 
-// 눌러서 탭을 바꾸면 흰 알약이 미끄러진다
+// 눌러서 탭을 바꾸면 밑줄이 미끄러진다
 export const Interactive: Story = {
   render: () => {
     const [v, setV] = useState("a")
