@@ -22,8 +22,10 @@ interface Props {
 
 /** 출발 안내 맨 위의 탭(Tabs): 추천(하나) / 지하철 우선 / 버스 우선(각각 여러 안). 아래 가운데에는 안을 넘기는 인디게이터. */
 export default function PlanFilter({ value, onChange, unavailable = {}, count, page }: Props) {
+  const showDots = value !== "recommended" && count > 1;
   return (
-    <div className="flex flex-col items-center gap-3 pb-3">
+    // 아래 여백: 인디게이터가 있으면 그 아래 12px, 없으면 탭 아래 16px
+    <div className={`flex flex-col items-center gap-3 ${showDots ? "pb-3" : "pb-4"}`}>
       <Tabs value={value} onValueChange={(v) => onChange(v as PlanTab)} className="w-full">
         <TabsList aria-label="경로 종류">
           {TABS.map((t) => (
@@ -33,7 +35,7 @@ export default function PlanFilter({ value, onChange, unavailable = {}, count, p
           ))}
         </TabsList>
       </Tabs>
-      {value !== "recommended" && count > 1 && (
+      {showDots && (
         <div className="flex items-center justify-center gap-1" role="presentation" aria-label={`${count}개 중 ${page + 1}번째 안`}>
           {Array.from({ length: count }, (_, i) => (
             <span
