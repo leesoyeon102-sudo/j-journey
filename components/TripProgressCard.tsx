@@ -106,7 +106,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           {remainMin !== null && (
             <p className="mb-2 text-center text-caption text-brand">{remainMin > 0 ? `도착까지 ${remainMin}분` : "곧 도착해요"}</p>
           )}
-          <div className="relative h-7 rounded-pill bg-accent-subtle">
+          <div className="relative h-6 rounded-pill bg-accent-subtle">
             <div
               className="absolute inset-y-0 left-0 min-w-12 rounded-pill bg-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
               style={{ width: pct }}
