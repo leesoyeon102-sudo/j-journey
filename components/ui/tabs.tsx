@@ -10,7 +10,7 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
 }
 
 /**
- * 탭 줄. 아래에 `border` 선이 깔리고, 고른 탭 아래의 `primary` 밑줄이 옆 탭으로 미끄러진다.
+ * 탭 줄. 아래에 푸른 기 도는 `input-line` 선이 깔리고, 고른 탭 아래의 `primary` 밑줄이 옆 탭으로 미끄러진다.
  * 알약 위치는 활성 탭(`data-state=active`)을 재서 정하므로 탭 개수와 상관없이 쓴다.
  */
 function TabsList({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
@@ -39,7 +39,7 @@ function TabsList({ className, children, ...props }: React.ComponentProps<typeof
     <TabsPrimitive.List
       ref={list}
       data-slot="tabs-list"
-      className={cn("relative inline-flex w-full items-center border-b border-border", className)}
+      className={cn("relative inline-flex w-full items-center border-b border-input-line", className)}
       {...props}
     >
       {pill && (

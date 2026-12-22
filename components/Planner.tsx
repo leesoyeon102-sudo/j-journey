@@ -870,8 +870,6 @@ const PlanView = memo(function PlanView({ plan, delta = 0 }: { plan: Plan; delta
         />
       </section>
 
-      <div className="border-t border-divider" />
-
       <section className="px-5 pt-[22px]">
         <Timeline plan={plan} />
         <SourceNote plan={plan} />
