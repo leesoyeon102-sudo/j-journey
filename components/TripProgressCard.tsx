@@ -28,7 +28,7 @@ interface Props {
   nowMs?: number;
 }
 
-/** 걷는 픽토그램: 굵은 흰 선의 사람이 걷는 자세 4컷을 차례로 바꾼다. still이면 한 자세로 서 있고, 움직임 줄이기 설정에서도 멈춘다. */
+/** 걷는 픽토그램: 굵은 흰 선의 사람이 걷는 자세 4컷을 차례로 바꾼다. still이면 정면으로 서 있고, 움직임 줄이기 설정에서도 멈춘다. */
 const WALK_POSES: string[][] = [
   // 보폭이 넓은 자세
   ["12,14 15,18 16.5,22", "12,14 9.5,18.5 7,21", "12,8.5 14.5,11.5 16.5,13", "12,8.5 9.5,11 8,13.5"],
@@ -43,15 +43,27 @@ const WALK_POSES: string[][] = [
 function Walker({ className, still }: { className?: string; still?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {WALK_POSES.map((limbs, i) => (
-        <g key={i} className={still ? (i === 1 ? undefined : "hidden") : `walk-pose walk-pose-${i}`}>
-          <circle cx="12.5" cy="4" r="2.6" fill="currentColor" stroke="none" />
+      {still ? (
+        // 도착해서 멈출 때: 옆모습이 아니라 정면으로 선다.
+        <g>
+          <circle cx="12" cy="4" r="2.6" fill="currentColor" stroke="none" />
           <line x1="12" y1="8" x2="12" y2="14" />
-          {limbs.map((pts, j) => (
-            <polyline key={j} points={pts} />
-          ))}
+          <polyline points="12,8.5 9,12 8,15.5" />
+          <polyline points="12,8.5 15,12 16,15.5" />
+          <polyline points="12,14 10,18 9.5,22" />
+          <polyline points="12,14 14,18 14.5,22" />
         </g>
-      ))}
+      ) : (
+        WALK_POSES.map((limbs, i) => (
+          <g key={i} className={`walk-pose walk-pose-${i}`}>
+            <circle cx="12.5" cy="4" r="2.6" fill="currentColor" stroke="none" />
+            <line x1="12" y1="8" x2="12" y2="14" />
+            {limbs.map((pts, j) => (
+              <polyline key={j} points={pts} />
+            ))}
+          </g>
+        ))
+      )}
     </svg>
   );
 }
