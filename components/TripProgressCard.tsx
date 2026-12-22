@@ -33,7 +33,7 @@ function ProgressPoint() {
   return (
     <span className="relative flex size-10 items-center justify-center" aria-hidden="true">
       {/* 안쪽은 진하고 바깥으로 갈수록 옅어지는 빛 */}
-      <span className="absolute inset-0 rounded-pill bg-radial from-brand/50 from-50% to-brand/0" />
+      <span className="absolute inset-0 rounded-pill bg-radial from-brand/25 to-brand/0" />
       <span className="relative flex size-6 items-center justify-center rounded-pill bg-brand">
         <svg viewBox="0 0 24 24" className="size-[11px] rotate-90 text-white" fill="currentColor">
           <path d="M12 3 19.5 20.5 12 16.5 4.5 20.5Z" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" />
