@@ -32,9 +32,10 @@ interface Props {
 function ProgressPoint() {
   return (
     <span className="relative flex size-10 items-center justify-center" aria-hidden="true">
-      {/* 레퍼런스처럼 3겹: 바깥으로 번지며 옅어지는 빛 → 얇은 테두리 원 → 꽉 찬 원 */}
+      {/* 레퍼런스처럼 바깥으로 번지며 옅어지는 빛 → 퍼지는 원 → 꽉 찬 원 */}
       <span className="absolute inset-0 rounded-pill bg-radial from-brand/30 to-brand/0" />
-      <span className="absolute size-8 rounded-pill border border-brand/60" />
+      {/* 이동중 초록 점에 쓰던 퍼지는 모션을 그대로 쓴다 */}
+      <span className="absolute size-6 animate-ping rounded-pill bg-brand opacity-60 motion-reduce:animate-none" />
       <span className="relative flex size-6 items-center justify-center rounded-pill bg-brand">
         <svg viewBox="0 0 24 24" className="size-[11px] rotate-90 text-white" fill="currentColor">
           <path d="M12 3 19.5 20.5 12 16.5 4.5 20.5Z" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" />
