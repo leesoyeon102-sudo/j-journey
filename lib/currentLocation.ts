@@ -21,5 +21,6 @@ export async function readCurrentPlace(): Promise<{ name: string; address: strin
   const pos = await readPosition();
   const { latitude: lat, longitude: lng } = pos.coords;
   const address = (await reverseGeocode({ lat, lng })) ?? "";
-  return { name: "현재 위치", address, lat, lng };
+  // 이름도 주소로 적는다(도착지처럼). 주소를 못 읽을 때만 "현재 위치".
+  return { name: address || "현재 위치", address, lat, lng };
 }
