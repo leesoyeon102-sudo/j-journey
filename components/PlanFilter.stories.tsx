@@ -21,7 +21,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-// 추천: 경로가 하나라서 오른쪽 인디게이터가 없다
+// 추천: 경로가 하나라서 인디게이터가 없다
 export const Recommended: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("tab", { name: "추천" })).toHaveAttribute("aria-selected", "true")
@@ -29,7 +29,7 @@ export const Recommended: Story = {
   },
 }
 
-// 지하철 우선: 3가지 안을 넘길 수 있어서 오른쪽에 인디게이터가 뜬다
+// 지하철 우선: 3가지 안을 넘길 수 있어서 세그먼트 아래 가운데에 인디게이터가 뜬다
 export const SubwayFirst: Story = {
   args: { value: "subway", count: 3, page: 1 },
   play: async ({ canvas }) => {
@@ -43,7 +43,7 @@ export const BusFirst: Story = {
   args: { value: "bus", count: 3, page: 0 },
 }
 
-// 버스 경로가 없으면 칩이 비활성
+// 버스 경로가 없으면 칸이 비활성
 export const BusUnavailable: Story = {
   args: { unavailable: { bus: true } },
   play: async ({ canvas }) => {
@@ -51,7 +51,7 @@ export const BusUnavailable: Story = {
   },
 }
 
-// 눌러서 칩을 바꿀 수 있다
+// 눌러서 탭을 바꿀 수 있다
 export const Interactive: Story = {
   render: (args) => {
     const [tab, setTab] = useState<PlanTab>(args.value)

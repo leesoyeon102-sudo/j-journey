@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import AlertPanel from "@/components/AlertPanel";
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as amplitude from "@amplitude/analytics-browser";
+import DepartureTimeCard from "./DepartureTimeCard";
 import Header from "./Header";
 import LocationPicker from "./LocationPicker";
 import PlanFilter, { type PlanTab } from "./PlanFilter";
@@ -860,39 +861,16 @@ const PlanView = memo(function PlanView({ plan, delta = 0 }: { plan: Plan; delta
       <section className="px-5 pb-[26px]">
         {/* 추천이 아닌 안에서만: 추천과 출발 시각이 얼마나 다른지 */}
         {delta !== 0 && (
-          <p className="mb-2 text-caption text-muted-foreground">
+          <p className="mb-2 text-center text-caption text-muted-foreground">
             {delta > 0 ? `추천보다 ${delta}분 일찍 나가야 해요` : `추천보다 ${-delta}분 늦게 나가도 돼요`}
           </p>
         )}
-        {plan.departNow ? (
-          // 놓쳐서 지금 위치에서 다시 찾은 안: "지금 출발하면 00:00에 도착해요"
-          <>
-            <p className="text-time font-medium">
-              <span className="text-subheading font-medium text-on-surface">지금 출발하면</span>
-            </p>
-            <p className="text-time font-medium">
-              <span className="font-bold text-brand">{fmt(plan.arriveAt)}</span>
-              <span className="ml-1 text-subheading font-medium text-on-surface">에 도착해요</span>
-            </p>
-            <p className="mt-3 text-body text-muted-foreground">
-              {plan.arriveBy - plan.arriveAt >= 0
-                ? `약속(${fmt(plan.arriveBy)}) ${plan.arriveBy - plan.arriveAt}분 전 도착`
-                : `약속(${fmt(plan.arriveBy)})보다 ${plan.arriveAt - plan.arriveBy}분 늦어요`}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-time font-medium">
-              <span className="font-bold text-brand">{fmt(plan.leaveAt)}</span>
-              <span className="ml-1 text-subheading font-medium text-on-surface">에 출발하면</span>
-            </p>
-            <p className="text-time font-medium">
-              <span className="font-bold">{fmt(plan.arriveAt)}</span>
-              <span className="ml-1 text-subheading font-medium text-on-surface">에 도착해요</span>
-            </p>
-            <p className="mt-3 text-body text-muted-foreground">약속 {plan.arriveBy - plan.arriveAt}분 전 도착</p>
-          </>
-        )}
+        {/* 놓쳐서 지금 위치에서 다시 찾은 안은 출발 자리에 "지금". 약속에 늦을 때만 태그로 알린다. */}
+        <DepartureTimeCard
+          depart={plan.departNow ? "지금" : fmt(plan.leaveAt)}
+          arrive={fmt(plan.arriveAt)}
+          lateMin={plan.departNow ? plan.arriveAt - plan.arriveBy : undefined}
+        />
       </section>
 
       <div className="border-t border-divider" />
