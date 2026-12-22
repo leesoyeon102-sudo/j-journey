@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, NavigationIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/lib/time";
 import { burstConfetti } from "@/lib/celebrate";
@@ -26,6 +26,34 @@ interface Props {
   onArrive: (onTime: boolean) => void;
   /** 지금 시각(ms). 스토리처럼 시각을 고정해서 볼 때만 쓰고, 없으면 실제 시각을 따라간다. */
   nowMs?: number;
+}
+
+/** 걷는 픽토그램: 굵은 흰 선의 사람이 걷는 자세 4컷을 차례로 바꾼다. still이면 한 자세로 서 있고, 움직임 줄이기 설정에서도 멈춘다. */
+const WALK_POSES: string[][] = [
+  // 보폭이 넓은 자세
+  ["12,14 15,18 16.5,22", "12,14 9.5,18.5 7,21", "12,8.5 14.5,11.5 16.5,13", "12,8.5 9.5,11 8,13.5"],
+  // 한 발이 스쳐 지나가는 자세(무릎이 앞으로)
+  ["12,14 12.5,18 12.5,22", "12,14 14,16.5 12,20", "12,8.5 12.5,11.5 13,14", "12,8.5 11.5,11.5 11,14"],
+  // 반대쪽 보폭
+  ["12,14 13.5,18 14.5,22", "12,14 10.5,18 9,21.5", "12,8.5 10,11.5 8.5,13.5", "12,8.5 14,11 15,13"],
+  // 반대 발이 스쳐 지나가는 자세
+  ["12,14 11.5,18 11.5,22", "12,14 10.5,17 9,19.5", "12,8.5 11.5,11.5 11,14", "12,8.5 12.5,11.5 13,14"],
+];
+
+function Walker({ className, still }: { className?: string; still?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {WALK_POSES.map((limbs, i) => (
+        <g key={i} className={still ? (i === 1 ? undefined : "hidden") : `walk-pose walk-pose-${i}`}>
+          <circle cx="12.5" cy="4" r="2.6" fill="currentColor" stroke="none" />
+          <line x1="12" y1="8" x2="12" y2="14" />
+          {limbs.map((pts, j) => (
+            <polyline key={j} points={pts} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
 }
 
 /** 홈 화면: 출발한 뒤 이동 중인 안내를 보여 주는 카드. 도착 시각이 제목이고, 걷는 사람이 출발→도착 선 위를 따라간다. */
@@ -101,28 +129,25 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           </p>
         )}
 
-        {/* 진행 막대: 두툼한 알약 트랙. 지나온 만큼 accent로 차고, 찬 부분 끝에 진행 방향 아이콘이 있다. 오른쪽 끝은 도착점. */}
-        <div className="mt-5" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-          {remainMin !== null && (
-            <p className="mb-2 text-center text-caption text-brand">{remainMin > 0 ? `도착까지 ${remainMin}분` : "곧 도착해요"}</p>
-          )}
-          <div className="relative h-6 rounded-pill bg-accent-subtle">
-            <div
-              className="absolute inset-y-0 left-0 min-w-12 rounded-pill bg-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
-              style={{ width: pct }}
-            >
-              <span aria-hidden="true" className="absolute left-2 top-1/2 size-2 -translate-y-1/2 rounded-pill bg-on-primary" />
-              <NavigationIcon
-                aria-hidden="true"
-                className={`absolute top-1/2 size-4 -translate-y-1/2 rotate-45 fill-on-primary text-on-primary ${arrivable ? "right-9" : "right-3"}`}
+        {/* 진행 막대: 얇은 선이 지나온 만큼 그라데이션으로 차오르고, 그 끝에 걷는 픽토그램 원이 떠서 따라간다. */}
+        <div className="mt-4" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+          <div className="relative pt-12">
+            <div className="relative h-2 rounded-pill bg-tab-line">
+              <div
+                className="h-full rounded-pill bg-linear-to-r from-sky-soft to-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+                style={{ width: pct }}
               />
+              <div
+                className="absolute bottom-full mb-1.5 flex size-10 -translate-x-1/2 items-center justify-center rounded-pill bg-brand text-on-primary ring-4 ring-accent-subtle transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+                style={{ left: `clamp(20px, ${pct}, calc(100% - 20px))` }}
+              >
+                <Walker className="size-6" still={arrivable} />
+              </div>
             </div>
-            <span aria-hidden="true" className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-pill bg-brand">
-              <span className="size-2 rounded-pill bg-on-primary" />
-            </span>
           </div>
           <div className="mt-2 flex justify-between text-caption text-muted-foreground">
             <span>{fmt(leaveAt)} 출발</span>
+            {remainMin !== null && <span className="font-medium text-brand">{remainMin > 0 ? `도착까지 ${remainMin}분` : "곧 도착해요"}</span>}
             <span>{fmt(arriveAt)} 도착</span>
           </div>
         </div>
