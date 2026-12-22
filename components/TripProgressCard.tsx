@@ -32,10 +32,10 @@ interface Props {
 function ProgressPoint() {
   return (
     <span className="relative flex size-10 items-center justify-center" aria-hidden="true">
-      <span className="absolute inset-0 rounded-pill bg-brand/40 blur-lg" />
-      <span className="absolute inset-0 rounded-pill bg-brand/25" />
+      {/* 안쪽은 진하고 바깥으로 갈수록 옅어지는 빛 */}
+      <span className="absolute inset-0 rounded-pill bg-radial from-brand/50 from-50% to-brand/0" />
       <span className="relative flex size-6 items-center justify-center rounded-pill bg-brand">
-        <svg viewBox="0 0 24 24" className="size-3.5 rotate-90 text-white" fill="currentColor">
+        <svg viewBox="0 0 24 24" className="size-[11px] rotate-90 text-white" fill="currentColor">
           <path d="M12 3 19.5 20.5 12 16.5 4.5 20.5Z" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </span>
@@ -94,23 +94,10 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
     <div className="space-y-3">
       <section className="glass-strong rounded-nav p-5" aria-label="이동 중인 경로">
         {arrivable ? (
-          <p className="text-label text-muted-foreground">도착할 시간이에요</p>
-        ) : (
-          <div className="flex items-center gap-2">
-            {/* 초록 점이 퍼지는 모션으로 지금 진행 중임을 알린다. */}
-            <span className="relative flex size-3" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-pill bg-success opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-3 rounded-pill bg-success" />
-            </span>
-            <span className="text-label font-semibold">이동중</span>
-          </div>
-        )}
-
-        {arrivable ? (
-          <p className="mt-4 text-heading font-medium">도착하셨나요?</p>
+          <p className="text-heading font-medium">도착하셨나요?</p>
         ) : (
           // 가장 크게 읽혀야 하는 것: 도착 시각. 이미 출발했으므로 출발 시각보다 도착 시각이 제목이다.
-          <p className="mt-4 text-time font-medium">
+          <p className="text-time font-medium">
             <span className="font-bold tabular-nums text-brand">{fmt(arriveAt)}</span>
             <span className="ml-1 text-subheading font-medium text-on-surface">에 도착해요</span>
           </p>
