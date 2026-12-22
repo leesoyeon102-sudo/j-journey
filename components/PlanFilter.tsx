@@ -23,7 +23,7 @@ interface Props {
 /** 출발 안내 맨 위의 탭(Tabs): 추천(하나) / 지하철 우선 / 버스 우선(각각 여러 안). 아래 가운데에는 안을 넘기는 인디게이터. */
 export default function PlanFilter({ value, onChange, unavailable = {}, count, page }: Props) {
   return (
-    <div className="flex flex-col items-center gap-3 px-5 pb-4">
+    <div className="flex flex-col items-center gap-3 pb-4">
       <Tabs value={value} onValueChange={(v) => onChange(v as PlanTab)} className="w-full">
         <TabsList aria-label="경로 종류">
           {TABS.map((t) => (
