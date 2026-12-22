@@ -1,5 +1,7 @@
 "use client";
 
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 export type PlanTab = "recommended" | "subway" | "bus";
 
 const TABS: { id: PlanTab; label: string }[] = [
@@ -18,38 +20,19 @@ interface Props {
   page: number;
 }
 
-/** 출발 안내 맨 위의 세그먼티드 컨트롤: 추천(하나) / 지하철 우선 / 버스 우선(각각 여러 안). 아래 가운데에는 안을 넘기는 인디게이터. */
+/** 출발 안내 맨 위의 탭(Tabs): 추천(하나) / 지하철 우선 / 버스 우선(각각 여러 안). 아래 가운데에는 안을 넘기는 인디게이터. */
 export default function PlanFilter({ value, onChange, unavailable = {}, count, page }: Props) {
-  const index = TABS.findIndex((t) => t.id === value);
   return (
     <div className="flex flex-col items-center gap-3 px-5 pb-4">
-      <div className="relative grid w-full grid-cols-3 rounded-pill bg-muted p-1" role="tablist" aria-label="경로 종류">
-        {/* 선택된 칸을 따라 미끄러지는 흰 알약 */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-pill bg-surface transition-transform duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
-          style={{ transform: `translateX(${index * 100}%)` }}
-        />
-        {TABS.map((t) => {
-          const on = t.id === value;
-          const off = Boolean(unavailable[t.id]);
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              disabled={off}
-              onClick={() => onChange(t.id)}
-              className={`relative h-10 whitespace-nowrap rounded-pill text-label font-medium [-webkit-text-stroke:0.3px] transition-colors duration-(--motion-duration-fast) disabled:pointer-events-none disabled:opacity-40 ${
-                on ? "text-on-surface" : "text-placeholder"
-              }`}
-            >
+      <Tabs value={value} onValueChange={(v) => onChange(v as PlanTab)} className="w-full">
+        <TabsList aria-label="경로 종류">
+          {TABS.map((t) => (
+            <TabsTrigger key={t.id} value={t.id} disabled={Boolean(unavailable[t.id])}>
               {t.label}
-            </button>
-          );
-        })}
-      </div>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
       {value !== "recommended" && count > 1 && (
         <div className="flex items-center justify-center gap-1" role="presentation" aria-label={`${count}개 중 ${page + 1}번째 안`}>
           {Array.from({ length: count }, (_, i) => (
