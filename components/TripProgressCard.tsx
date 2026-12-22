@@ -131,17 +131,17 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
 
         {/* 진행 막대: 얇은 선이 지나온 만큼 그라데이션으로 차오르고, 그 끝에 걷는 픽토그램이 떠서 따라간다. */}
         <div className="mt-4" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-          <div className="relative pt-11">
+          <div className="relative pt-6">
             <div className="relative h-2 rounded-pill bg-tab-line">
               <div
                 className="h-full rounded-pill bg-linear-to-r from-sky-soft to-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
                 style={{ width: pct }}
               />
               <div
-                className="absolute bottom-full mb-1.5 -translate-x-1/2 text-on-surface transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
-                style={{ left: `clamp(16px, ${pct}, calc(100% - 16px))` }}
+                className="absolute bottom-full mb-1 -translate-x-1/2 text-brand transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+                style={{ left: `clamp(8px, ${pct}, calc(100% - 8px))` }}
               >
-                <Walker className="size-8" still={arrivable} />
+                <Walker className="size-4" still={arrivable} />
               </div>
             </div>
           </div>
