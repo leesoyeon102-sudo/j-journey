@@ -143,7 +143,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
         {arrivable ? (
           // 도착 가능: 상세는 왼쪽에 짧게, 도착했어요!는 넓게
           <div className="mt-5 flex gap-2">
-            <Button variant="secondary" size="lg" className="w-24 shrink-0" onClick={onDetail}>
+            <Button variant="secondary" size="lg" className="w-20 shrink-0" onClick={onDetail}>
               상세
             </Button>
             <Button ref={arriveRef} size="lg" className="flex-1" onClick={arrive} aria-disabled={celebrating || undefined}>
