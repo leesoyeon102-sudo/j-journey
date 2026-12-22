@@ -28,49 +28,22 @@ interface Props {
   nowMs?: number;
 }
 
-/** 걷는 픽토그램: 굵은 흰 선의 사람이 걷는 자세 4컷을 차례로 바꾼다. still이면 정면으로 서 있고, 움직임 줄이기 설정에서도 멈춘다. */
-const WALK_POSES: string[][] = [
-  // 보폭이 넓은 자세
-  ["12,14 15,18 16.5,22", "12,14 9.5,18.5 7,21", "12,8.5 14.5,11.5 16.5,13", "12,8.5 9.5,11 8,13.5"],
-  // 한 발이 스쳐 지나가는 자세(무릎이 앞으로)
-  ["12,14 12.5,18 12.5,22", "12,14 14,16.5 12,20", "12,8.5 12.5,11.5 13,14", "12,8.5 11.5,11.5 11,14"],
-  // 반대쪽 보폭
-  ["12,14 13.5,18 14.5,22", "12,14 10.5,18 9,21.5", "12,8.5 10,11.5 8.5,13.5", "12,8.5 14,11 15,13"],
-  // 반대 발이 스쳐 지나가는 자세
-  ["12,14 11.5,18 11.5,22", "12,14 10.5,17 9,19.5", "12,8.5 11.5,11.5 11,14", "12,8.5 12.5,11.5 13,14"],
-];
-
-function Walker({ className, still }: { className?: string; still?: boolean }) {
-  if (still) {
-    // 도착해서 멈출 때: 옆모습이 아니라 정면으로 선다. 둥근 머리, 어깨가 둥근 몸통, 몸 옆에 내려온 두 팔, 나란한 두 다리의 꽉 찬 픽토그램.
-    return (
-      <svg viewBox="13 9 33 78" className={className} fill="currentColor" aria-hidden="true">
-        <circle cx="29.5" cy="16.3" r="6.2" />
-        <rect x="15" y="24" width="29" height="12" rx="4.5" />
-        <rect x="21.5" y="24" width="16" height="30" rx="1" />
-        <rect x="15" y="26" width="5.5" height="28" rx="2.7" />
-        <rect x="38.5" y="26" width="5.5" height="28" rx="2.7" />
-        <rect x="21.5" y="50" width="7.2" height="35" rx="3" />
-        <rect x="30.3" y="50" width="7.2" height="35" rx="3" />
-      </svg>
-    );
-  }
+/** 진행 지점: 브랜드 파랑 원 안에 길 안내 화살표(▲)를 넣고, 바깥에 옅은 테두리 원이 감싼다. 막대는 오른쪽으로 차오르므로 화살표는 오른쪽을 가리킨다. */
+function ProgressPoint() {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {WALK_POSES.map((limbs, i) => (
-        <g key={i} className={`walk-pose walk-pose-${i}`}>
-          <circle cx="12.5" cy="3.8" r="3" fill="currentColor" stroke="none" />
-          <line x1="12" y1="9" x2="12" y2="14" strokeWidth={5.5} />
-          {limbs.map((pts, j) => (
-            <polyline key={j} points={pts} />
-          ))}
-        </g>
-      ))}
-    </svg>
+    <span className="relative flex size-10 items-center justify-center" aria-hidden="true">
+      <span className="absolute inset-0 rounded-pill bg-brand/40 blur-lg" />
+      <span className="absolute inset-0 rounded-pill bg-brand/25" />
+      <span className="relative flex size-6 items-center justify-center rounded-pill bg-brand">
+        <svg viewBox="0 0 24 24" className="size-3.5 rotate-90 text-white" fill="currentColor">
+          <path d="M12 3 19.5 20.5 12 16.5 4.5 20.5Z" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </span>
+    </span>
   );
 }
 
-/** 홈 화면: 출발한 뒤 이동 중인 안내를 보여 주는 카드. 도착 시각이 제목이고, 걷는 사람이 출발→도착 선 위를 따라간다. */
+/** 홈 화면: 출발한 뒤 이동 중인 안내를 보여 주는 카드. 도착 시각이 제목이고, 길 안내 화살표 원이 출발→도착 선 위를 따라간다. */
 export default function TripProgressCard({ origin, destination, leaveAt, arriveAt, onDetail, onMissed, missing, missedError, departedAt, onArrive, nowMs }: Props) {
   // 서버와 첫 화면이 같도록, 실제 시각은 화면이 뜬 뒤에 읽는다.
   const [clock, setClock] = useState<number | null>(null);
@@ -143,22 +116,20 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           </p>
         )}
 
-        {/* 진행 막대: 얇은 선이 지나온 만큼 그라데이션으로 차오르고, 그 끝에 걷는 픽토그램이 떠서 따라간다. */}
+        {/* 진행 막대: 얇은 선이 지나온 만큼 그라데이션으로 차오르고, 그 끝에 길 안내 화살표 원이 따라간다. */}
         <div className="mt-4" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-          <div className="relative pt-10">
-            <div className="relative h-2 rounded-pill bg-tab-line">
+          <div className="relative flex h-10 items-center">
+            <div className="h-2 w-full rounded-pill bg-tab-line">
               <div
                 className="h-full rounded-pill bg-linear-to-r from-sky-soft to-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
                 style={{ width: pct }}
               />
-              <div
-                className="absolute bottom-full mb-1 -translate-x-1/2 transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
-                style={{ left: `clamp(15px, ${pct}, calc(100% - 15px))` }}
-              >
-                {/* 레퍼런스처럼 픽토그램 뒤에서 은은하게 빛난다 */}
-                <span aria-hidden="true" className="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-pill bg-brand/40 blur-lg" />
-                <Walker className="relative size-[30px] text-brand" still={arrivable} />
-              </div>
+            </div>
+            <div
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+              style={{ left: `clamp(20px, ${pct}, calc(100% - 20px))` }}
+            >
+              <ProgressPoint />
             </div>
           </div>
           <div className="mt-2 flex justify-between text-caption text-muted-foreground">

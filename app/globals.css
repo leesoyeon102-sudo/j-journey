@@ -27,7 +27,6 @@
   --motion-stagger: 40ms;
   --motion-press-scale: 0.98;
   --motion-celebrate-duration: 1400ms; /* 도착했어요! 컨페티 연출 */
-  --motion-walk-duration: 960ms; /* 이동 중 카드의 걷는 픽토그램이 한 걸음(자세 4컷)을 도는 주기 */
 
   /* ── DESIGN.md 역할 토큰 (값의 원본). 팔레트 이름(ink, mist …)과 shadcn 변수는 아래에서 이 값을 가리킨다. ── */
   --color-primary: #050a15;
@@ -299,35 +298,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   animation: dot-wave 1.2s ease-in-out infinite;
 }
 
-/* 걷는 픽토그램: 자세 4컷이 차례로 나타났다 사라진다. */
-@keyframes walk-pose {
-  0%,
-  24.99% {
-    opacity: 1;
-  }
-  25%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.walk-pose {
-  opacity: 0;
-  animation: walk-pose var(--motion-walk-duration) steps(1, end) infinite;
-}
-
-.walk-pose-1 {
-  animation-delay: calc(var(--motion-walk-duration) * -0.75);
-}
-
-.walk-pose-2 {
-  animation-delay: calc(var(--motion-walk-duration) * -0.5);
-}
-
-.walk-pose-3 {
-  animation-delay: calc(var(--motion-walk-duration) * -0.25);
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration-base: 0.01ms;
@@ -340,15 +310,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   .dot-wave {
     animation: none;
     opacity: 0.7;
-  }
-
-  /* 움직임 줄이기: 한 자세로 멈춘다. */
-  .walk-pose {
-    animation: none;
-  }
-
-  .walk-pose-1 {
-    opacity: 1;
   }
 
   .cloud-drift {
