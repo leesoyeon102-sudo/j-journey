@@ -18,6 +18,7 @@ colors:
   ink-soft: "#484D51"
   input-line: "#D8E1ED"
   tab-line: "#CEDCEF"
+  indicator-dot: "#C5CEDB"
   secondary-fill: "#E8EBED"
   fill-strong: "#DADDE0"
   muted: "#F6F7F7"
@@ -299,6 +300,7 @@ components:
 - **primary (#050A15):** 채움 버튼과 기본 배지의 유일한 채움색. 푸른 기운이 아주 약하게 도는 거의 검정이다. hover에서는 `primary-hover`(#1A2132)로 한 단계 밝아진다.
 - **note-fill (#E6E8EB):** 출발 안내 맨 아래 안내 박스(버스 시각 안내)의 배경. 파란 기운이 아주 약하게 도는 연한 회색이다. 글자는 `muted-foreground`.
 - **ink-soft (#484D51):** 검정보다 옅은 차콜 글자색(밝기 30%). 출발 안내의 "카카오맵" 버튼 글자에 쓴다.
+- **indicator-dot (#C5CEDB):** 페이지 인디게이터에서 선택되지 않은 4px 원형 점. 선택된 점(20×4px 알약)은 `primary`.
 - **tab-line (#CEDCEF):** Tabs 줄 아래 1px 선. 푸른 기가 도는 회색이라 하늘 배경 위에서 떠 보이지 않는다.
 - **input-line (#D8E1ED):** 위치 검색 라인 인풋의 밑줄. divider(#DFE6F0)보다 밝기가 2% 어두워 아래 검색 결과 목록의 구분선과 구별된다. 입력 중에는 `on-surface`로 진해진다.
 - **divider (#DFE6F0):** 홈 입력 카드(`RouteCard`)에서 출발지·도착지·약속 시각을 나누는 선과 출발지↔도착지 바꾸기 버튼의 테두리에도 쓴다.
