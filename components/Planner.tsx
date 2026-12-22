@@ -867,9 +867,9 @@ const PlanView = memo(function PlanView({ plan, delta = 0 }: { plan: Plan; delta
     <>
       <section className="px-5 pb-4">
         {/* 추천이 아닌 안에서만: 추천과 출발 시각이 얼마나 다른지 */}
-        {/* 놓쳐서 지금 위치에서 다시 찾은 안은 출발 자리에 "지금". 약속에 늦을 때만 태그로 알린다. */}
+        {/* 출발 자리에는 언제나 시각을 적는다(다시 찾은 안도 "지금" 대신 시각). 약속에 늦을 때만 태그로 알린다. */}
         <DepartureTimeCard
-          depart={plan.departNow ? "지금" : fmt(plan.leaveAt)}
+          depart={fmt(plan.leaveAt)}
           arrive={fmt(plan.arriveAt)}
           lateMin={plan.departNow ? plan.arriveAt - plan.arriveBy : undefined}
           // 추천이 아닌 안에서만: 추천과 출발 시각이 얼마나 다른지

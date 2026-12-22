@@ -2,7 +2,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface Props {
-  /** 출발 쪽에 적을 글자. 보통 "08:30" 같은 시각이고, 지금 출발하는 안은 "지금". */
+  /** 출발 쪽에 적을 글자. "08:30" 같은 시각. */
   depart: string;
   arrive: string;
   /** 약속에 늦을 때 늦는 분. 있으면 카드 아래에 태그로 알린다. */

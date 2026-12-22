@@ -31,12 +31,12 @@ export const Default: Story = {
 
 // 지금 출발하는 안
 export const DepartNow: Story = {
-  args: { depart: "지금" },
+  args: { depart: "14:20" },
 }
 
 // 약속에 늦으면 카드 아래에 태그
 export const Late: Story = {
-  args: { depart: "지금", lateMin: 7 },
+  args: { depart: "14:20", lateMin: 7 },
   play: async ({ canvas }) => {
     await expect(canvas.getByText("7분 늦어요")).toBeVisible()
   },
