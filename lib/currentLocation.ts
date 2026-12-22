@@ -21,6 +21,8 @@ export async function readCurrentPlace(): Promise<{ name: string; address: strin
   const pos = await readPosition();
   const { latitude: lat, longitude: lng } = pos.coords;
   const address = (await reverseGeocode({ lat, lng })) ?? "";
-  // 이름도 주소로 적는다(도착지처럼). 주소를 못 읽을 때만 "현재 위치".
-  return { name: address || "현재 위치", address, lat, lng };
+  // 주소 검색과 같은 규칙: 건물·장소 이름이 있으면 그 이름("서울시청"), 없으면 주소. 주소도 못 읽을 때만 "현재 위치".
+  // 역지오코딩 결과는 건물이 있으면 "도로명 주소 (건물명)" 꼴이다.
+  const building = address.match(/\(([^()]+)\)\s*$/)?.[1];
+  return { name: building || address || "현재 위치", address, lat, lng };
 }
