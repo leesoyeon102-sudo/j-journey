@@ -85,7 +85,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
       finish.current = null;
       onArrive(onTime);
     };
-    const wait = arriveRef.current ? burstConfetti(arriveRef.current) : 0;
+    const wait = arriveRef.current ? burstConfetti(arriveRef.current, { wide: true }) : 0;
     if (wait === 0) return run();
     setCelebrating(true);
     finish.current = run;
