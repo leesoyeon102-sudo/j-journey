@@ -41,3 +41,11 @@ export const Late: Story = {
     await expect(canvas.getByText("7분 늦어요")).toBeVisible()
   },
 }
+
+// 추천이 아닌 안: 카드 맨 위에 컬러 헤더
+export const WithHeader: Story = {
+  args: { header: "추천보다 5분 일찍 나가야 해요" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("추천보다 5분 일찍 나가야 해요")).toBeVisible()
+  },
+}
