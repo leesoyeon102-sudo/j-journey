@@ -39,6 +39,7 @@
   --color-tab-label: #838b91; /* 탭바 비활성 글자 */
   --color-disabled-fill: #808590; /* 메인(primary) 버튼이 비활성일 때 배경 */
   --color-toggle-off: #c9cdd3; /* 꺼진 토글 배경 */
+  --color-card-divider: #dfe3e8; /* 이동 중 카드의 진행 영역·장소 영역 구분선 */
   --color-divider: #dfe6f0; /* 출발 안내의 가로 디바이더 */
   --color-note-fill: #e6e8eb; /* 출발 안내 맨 아래 안내 박스 배경 */
   --color-ink-soft: #484d51; /* 카카오맵 버튼 글자처럼 검정보다 옅은 차콜 (색상 205°, 채도 6%, 밝기 30%) */

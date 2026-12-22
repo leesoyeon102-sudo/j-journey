@@ -129,7 +129,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
         </div>
 
         {/* 장소는 보조 정보. 이름 줄이 길어져도 라벨과 첫 줄 글자 기준선이 맞도록 baseline으로 정렬한다. 위에는 진행 막대와 나누는 선. */}
-        <dl className="mt-5 space-y-2 border-t border-divider pt-4">
+        <dl className="mt-5 space-y-2 border-t border-card-divider pt-4">
           <div className="flex items-baseline gap-3">
             <dt className="w-12 shrink-0 text-caption text-muted-foreground">출발지</dt>
             <dd className="min-w-0 text-body">{origin}</dd>
