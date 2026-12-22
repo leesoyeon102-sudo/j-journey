@@ -14,6 +14,7 @@ const meta = {
     arriveAt: 14 * 60 + 51,
     onDetail: fn(),
     onMissed: fn(),
+    nowMin: 14 * 60 + 30,
   },
   decorators: [
     (Story) => (
@@ -27,8 +28,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-// 이동 중: 초록 점이 퍼지는 모션, 출발·도착 시각
-export const Moving: Story = {}
+// 이동 중: 도착 시각이 제목, 걷는 사람이 출발→도착 선 위를 따라간다
+export const Moving: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("14:51")).toBeVisible()
+    await expect(canvas.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "43")
+  },
+}
+
+// 막 출발했을 때: 사람이 출발 쪽 끝에 있다
+export const JustDeparted: Story = { args: { nowMin: 14 * 60 + 14 } }
+
+// 거의 도착: 사람이 도착 쪽 끝에 가깝다
+export const AlmostArrived: Story = { args: { nowMin: 14 * 60 + 50 } }
 
 // 상세 버튼을 누르면 출발 안내 화면으로
 export const OpenDetail: Story = {
@@ -43,7 +55,7 @@ export const LongNames: Story = {
   args: { origin: "서울특별시 중구 세종대로 110 서울특별시청 본관 앞", destination: "경기도 성남시 분당구 판교역로 235 에이치스퀘어" },
 }
 
-// "현재 위치에서 다시 찾기"를 누르면 지금 출발하는 경로를 다시 찾는다
+// 카드 아래 안내의 화살표 버튼을 누르면 지금 출발하는 경로를 다시 찾는다
 export const Missed: Story = {
   play: async ({ canvas, args }) => {
     await canvas.getByRole("button", { name: "현재 위치에서 다시 찾기" }).click()
@@ -51,8 +63,8 @@ export const Missed: Story = {
   },
 }
 
-// 다시 찾는 중: 버튼이 잠긴다
+// 다시 찾는 중: 버튼이 잠기고 안내가 "경로 찾는 중…"으로 바뀐다
 export const MissedLoading: Story = { args: { missing: true } }
 
-// 다시 찾지 못함: 이유가 버튼 아래에 보인다
+// 다시 찾지 못함: 이유가 안내 카드 안에 보인다
 export const MissedError: Story = { args: { missedError: "현재 위치를 확인하지 못했어요. 위치 권한을 허용해 주세요." } }
