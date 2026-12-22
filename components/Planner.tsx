@@ -156,6 +156,26 @@ export default function Planner() {
 
   // 출발했어요를 누르고 아직 도착을 기록하지 않은 안내. 있으면 홈에는 검색 대신 이동 중 카드를 보여준다.
   const moving = trips.find((t) => t.departedAt && t.status === "planned");
+  // 도착 기록: 출발 안내 화면과 홈의 이동 중 카드가 같이 쓴다. 기록한 뒤에는 그 안내 화면에서 "도착 기록 완료" 얼럿을 띄운다.
+  const arriveTrip = (trip: Trip, plan: Plan, onTime: boolean) => {
+    // 같은 안내에는 한 번만 보낸다. (이미 기록했거나, 빠르게 두 번 눌러도)
+    if (trip.status === "planned" && arrivalTracked.current !== trip.id) {
+      arrivalTracked.current = trip.id;
+      amplitude.track("Arrival Recorded", {
+        on_time: onTime,
+        appointment_time: fmt(plan.arriveBy),
+        arrival_diff_min: nowMinutes() - plan.arriveBy, // 실제 누른 시각 - 약속 시간 (음수면 일찍 도착)
+        source: openedFromPush.current === trip.id || wasPushOpened(trip.id) ? "push" : "direct", // 도착 푸시를 눌러 들어온 안내면 push
+      });
+    }
+    recordArrival(trip.id, onTime, plan === trip.plan ? undefined : plan);
+    clearPushOpened(trip.id);
+    void cancelArrivalReminder(trip.id);
+    // 홈에서 눌렀을 때도 그 안내 화면에서 얼럿이 뜨도록 연다.
+    setActiveId(trip.id);
+    setEditing(false);
+    setArrivedAlert(true);
+  };
   // 외출을 예약해 둔 안내(가까운 순). 홈 상단에 작은 배너로 보여 주고, 누르면 그 출발 안내 화면을 다시 연다.
   const reservedTrips = trips
     .filter((t) => t.reservedLeaveAt && !t.departedAt && t.status === "planned")
@@ -508,22 +528,7 @@ export default function Planner() {
       void cancelDepartureReminders(current.id);
       amplitude.track("Departure Reservation Canceled");
     };
-    const arrive = (plan: Plan, onTime: boolean) => {
-      // 같은 안내에는 한 번만 보낸다. (이미 기록했거나, 빠르게 두 번 눌러도)
-      if (current.status === "planned" && arrivalTracked.current !== current.id) {
-        arrivalTracked.current = current.id;
-        amplitude.track("Arrival Recorded", {
-          on_time: onTime,
-          appointment_time: fmt(plan.arriveBy),
-          arrival_diff_min: nowMinutes() - plan.arriveBy, // 실제 누른 시각 - 약속 시간 (음수면 일찍 도착)
-          source: openedFromPush.current === current.id || wasPushOpened(current.id) ? "push" : "direct", // 도착 푸시를 눌러 들어온 안내면 push
-        });
-      }
-      recordArrival(current.id, onTime, plan === current.plan ? undefined : plan);
-      clearPushOpened(current.id);
-      void cancelArrivalReminder(current.id);
-      setArrivedAlert(true);
-    };
+    const arrive = (plan: Plan, onTime: boolean) => arriveTrip(current, plan, onTime);
     const closeArrivedAlert = () => {
       setArrivedAlert(false);
       // 그려진 길을 볼 수 있게 로드맵으로 간다.
@@ -666,7 +671,7 @@ export default function Planner() {
       <main className="fade-in relative isolate">
         <SkyBackdrop />
         <ThemeColor token="sky" />
-        <Header title="J의 외출" sub="지금 이동 중이에요." onSky action={settingsLink} />
+        <Header title="J의 외출" sub="외출 중이에요." onSky action={settingsLink} />
         {reservedBanners}
         <div className="px-5 pb-8">
           <TripProgressCard
@@ -674,6 +679,8 @@ export default function Planner() {
             destination={moving.plan.destination}
             leaveAt={moving.plan.leaveAt}
             arriveAt={moving.plan.arriveAt}
+            departedAt={moving.departedAt}
+            onArrive={(onTime) => arriveTrip(moving, moving.plan, onTime)}
             onDetail={() => {
               setGroups(null);
               setPage(0);
