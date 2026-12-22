@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, FlagIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/lib/time";
 import { burstConfetti } from "@/lib/celebrate";
@@ -70,6 +70,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
   const arrivable = now !== null && tripPhase(departedAt, span, now, arriveAt) === "arrivable";
   const progress = arrivable ? 1 : nowMin === null ? 0 : Math.min(1, Math.max(0, (nowMin - leaveAt) / span));
   const pct = `${progress * 100}%`;
+  const remainMin = arrivable || nowMin === null ? null : Math.max(0, Math.ceil(arriveAt - nowMin));
 
   // 도착했어요!를 누르면 버튼에서 컨페티가 터지고, 연출이 끝난 뒤에 onArrive를 부른다. (얼럿이 연출과 겹치지 않게)
   const arriveRef = useRef<HTMLButtonElement>(null);
@@ -124,26 +125,27 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           </p>
         )}
 
-        {/* 진행 선: 지나온 길은 실선, 남은 길은 점선. 걷는 사람이 지금 위치에 있다. */}
+        {/* 진행 막대: 두툼한 알약 트랙. 지나온 만큼 accent로 차고, 걷는 사람이 찬 부분의 끝에서 걷는다. 오른쪽 끝은 도착점. */}
         <div className="mt-5" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-          <div className="flex items-end gap-2">
-            <span aria-hidden="true" className="mb-px block size-5 shrink-0 rounded-pill border-2 border-brand bg-surface" />
-            <div className="relative mb-2.5 h-12 flex-1">
-              <div className="absolute inset-x-0 bottom-0 border-t-2 border-dashed border-indicator-dot" />
-              <div
-                className="absolute bottom-0 left-0 h-[3px] rounded-pill bg-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
-                style={{ width: pct }}
+          {remainMin !== null && (
+            <p className="mb-2 text-center text-caption text-brand">{remainMin > 0 ? `도착까지 ${remainMin}분` : "곧 도착해요"}</p>
+          )}
+          <div className="relative h-7 rounded-pill bg-accent-subtle">
+            <div
+              className="absolute inset-y-0 left-0 min-w-12 rounded-pill bg-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
+              style={{ width: pct }}
+            >
+              <span aria-hidden="true" className="absolute left-2 top-1/2 size-2 -translate-y-1/2 rounded-pill bg-on-primary" />
+              <Walker
+                className={`absolute top-1/2 size-6 -translate-y-1/2 text-on-primary ${arrivable ? "right-8" : "right-2.5"}`}
+                still={arrivable}
               />
-              <div
-                className="absolute bottom-[3px] -translate-x-1/2 transition-[left] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
-                style={{ left: `clamp(10px, ${pct}, calc(100% - 10px))` }}
-              >
-                <Walker className="size-10 text-on-surface" still={arrivable} />
-              </div>
             </div>
-            <FlagIcon aria-hidden="true" className="mb-px size-5 shrink-0 text-on-surface" strokeWidth={1.8} />
+            <span aria-hidden="true" className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-pill bg-brand">
+              <span className="size-2 rounded-pill bg-on-primary" />
+            </span>
           </div>
-          <div className="mt-1 flex justify-between text-caption text-muted-foreground">
+          <div className="mt-2 flex justify-between text-caption text-muted-foreground">
             <span>{fmt(leaveAt)} 출발</span>
             <span>{fmt(arriveAt)} 도착</span>
           </div>
