@@ -106,9 +106,9 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
         )}
 
         {/* 진행 막대: 얇은 선이 지나온 만큼 그라데이션으로 차오르고, 그 끝에 길 안내 화살표 원이 따라간다. */}
-        <div className="mt-4" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-          <div className="relative flex h-10 items-center">
-            <div className="h-2 w-full rounded-pill bg-tab-line">
+        <div className="mt-4 pt-4" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+          <div className="relative h-2">
+            <div className="h-full w-full rounded-pill bg-tab-line">
               <div
                 className="h-full rounded-pill bg-linear-to-r from-sky-soft to-brand transition-[width] duration-(--motion-duration-base) ease-(--motion-ease) motion-reduce:transition-none"
                 style={{ width: pct }}
