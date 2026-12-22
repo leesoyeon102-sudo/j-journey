@@ -27,7 +27,6 @@
   --motion-stagger: 40ms;
   --motion-press-scale: 0.98;
   --motion-celebrate-duration: 1400ms; /* 도착했어요! 컨페티 연출 */
-  --motion-walk-duration: 800ms; /* 이동 중 카드의 걷는 사람 한 걸음 주기 */
 
   /* ── DESIGN.md 역할 토큰 (값의 원본). 팔레트 이름(ink, mist …)과 shadcn 변수는 아래에서 이 값을 가리킨다. ── */
   --color-primary: #050a15;
@@ -299,25 +298,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   animation: dot-wave 1.2s ease-in-out infinite;
 }
 
-/* 걷는 사람: 팔·다리가 어깨·엉덩이를 축으로 번갈아 흔들린다. */
-@keyframes walk-swing {
-  0%,
-  100% {
-    transform: rotate(-35deg);
-  }
-  50% {
-    transform: rotate(35deg);
-  }
-}
-
-.walk-limb {
-  animation: walk-swing var(--motion-walk-duration) ease-in-out infinite;
-}
-
-.walk-limb-alt {
-  animation-direction: reverse;
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration-base: 0.01ms;
@@ -330,10 +310,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   .dot-wave {
     animation: none;
     opacity: 0.7;
-  }
-
-  .walk-limb {
-    animation: none;
   }
 
   .cloud-drift {

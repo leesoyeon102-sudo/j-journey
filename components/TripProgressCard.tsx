@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, NavigationIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/lib/time";
 import { burstConfetti } from "@/lib/celebrate";
@@ -26,30 +26,6 @@ interface Props {
   onArrive: (onTime: boolean) => void;
   /** 지금 시각(ms). 스토리처럼 시각을 고정해서 볼 때만 쓰고, 없으면 실제 시각을 따라간다. */
   nowMs?: number;
-}
-
-/** 걷는 사람. 팔과 다리가 번갈아 흔들린다. still이면(도착 가능) 서 있고, 움직임 줄이기 설정에서도 멈춘다. */
-function Walker({ className, still }: { className?: string; still?: boolean }) {
-  const limb = (x1: number, y1: number, x2: number, y2: number, pivot: string, alt: boolean) => (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      className={still ? undefined : alt ? "walk-limb walk-limb-alt" : "walk-limb"}
-      style={{ transformOrigin: pivot }}
-    />
-  );
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-      <circle cx="12" cy="4.5" r="2.2" fill="currentColor" stroke="none" />
-      <line x1="12" y1="7.5" x2="12" y2="14" />
-      {limb(12, 8.5, 12, 14.5, "12px 8.5px", false)}
-      {limb(12, 8.5, 12, 14.5, "12px 8.5px", true)}
-      {limb(12, 14, 12, 22, "12px 14px", true)}
-      {limb(12, 14, 12, 22, "12px 14px", false)}
-    </svg>
-  );
 }
 
 /** 홈 화면: 출발한 뒤 이동 중인 안내를 보여 주는 카드. 도착 시각이 제목이고, 걷는 사람이 출발→도착 선 위를 따라간다. */
@@ -125,7 +101,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           </p>
         )}
 
-        {/* 진행 막대: 두툼한 알약 트랙. 지나온 만큼 accent로 차고, 걷는 사람이 찬 부분의 끝에서 걷는다. 오른쪽 끝은 도착점. */}
+        {/* 진행 막대: 두툼한 알약 트랙. 지나온 만큼 accent로 차고, 찬 부분 끝에 진행 방향 아이콘이 있다. 오른쪽 끝은 도착점. */}
         <div className="mt-5" role="progressbar" aria-label="이동 진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
           {remainMin !== null && (
             <p className="mb-2 text-center text-caption text-brand">{remainMin > 0 ? `도착까지 ${remainMin}분` : "곧 도착해요"}</p>
@@ -136,9 +112,9 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
               style={{ width: pct }}
             >
               <span aria-hidden="true" className="absolute left-2 top-1/2 size-2 -translate-y-1/2 rounded-pill bg-on-primary" />
-              <Walker
-                className={`absolute top-1/2 size-6 -translate-y-1/2 text-on-primary ${arrivable ? "right-8" : "right-2.5"}`}
-                still={arrivable}
+              <NavigationIcon
+                aria-hidden="true"
+                className={`absolute top-1/2 size-4 -translate-y-1/2 rotate-45 fill-on-primary text-on-primary ${arrivable ? "right-9" : "right-3"}`}
               />
             </div>
             <span aria-hidden="true" className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-pill bg-brand">
