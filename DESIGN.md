@@ -17,6 +17,7 @@ colors:
   note-fill: "#e6e8eb"
   ink-soft: "#484D51"
   input-line: "#D8E1ED"
+  tab-line: "#CEDCEF"
   secondary-fill: "#E8EBED"
   fill-strong: "#DADDE0"
   muted: "#F6F7F7"
@@ -298,6 +299,7 @@ components:
 - **primary (#050A15):** 채움 버튼과 기본 배지의 유일한 채움색. 푸른 기운이 아주 약하게 도는 거의 검정이다. hover에서는 `primary-hover`(#1A2132)로 한 단계 밝아진다.
 - **note-fill (#E6E8EB):** 출발 안내 맨 아래 안내 박스(버스 시각 안내)의 배경. 파란 기운이 아주 약하게 도는 연한 회색이다. 글자는 `muted-foreground`.
 - **ink-soft (#484D51):** 검정보다 옅은 차콜 글자색(밝기 30%). 출발 안내의 "카카오맵" 버튼 글자에 쓴다.
+- **tab-line (#CEDCEF):** Tabs 줄 아래 1px 선. 푸른 기가 도는 회색이라 하늘 배경 위에서 떠 보이지 않는다.
 - **input-line (#D8E1ED):** 위치 검색 라인 인풋의 밑줄. divider(#DFE6F0)보다 밝기가 2% 어두워 아래 검색 결과 목록의 구분선과 구별된다. 입력 중에는 `on-surface`로 진해진다.
 - **divider (#DFE6F0):** 홈 입력 카드(`RouteCard`)에서 출발지·도착지·약속 시각을 나누는 선과 출발지↔도착지 바꾸기 버튼의 테두리에도 쓴다.
 - **tab-icon (#D2D5D9) / tab-label (#838B91):** 탭바에서 선택되지 않은 탭의 아이콘과 글자.
@@ -378,7 +380,7 @@ components:
 - **Card:** surface 배경, 1px border, 4px 반경. 제목은 heading 글꼴, 설명은 `muted-foreground`.
 - **Input:** 44px 높이, muted 배경, border 테두리. 포커스 시 테두리가 `on-surface`로 진해지고, 오류(`aria-invalid`)면 danger 테두리가 된다.
 - **Dialog·Alert·시각 선택 창:** `glass-strong` 중앙 패널(16px). 뒤 화면은 `on-surface` 15% 오버레이와 약한 블러로 물린다. 닫기 버튼 기본 제공.
-- **Tabs(`components/ui/tabs`, 출발 안내 맨 위, 이전 Filter chip·세그먼티드 컨트롤):** 추천 / 지하철 우선 / 버스 우선 세 칸이 같은 너비인 밑줄 탭. 줄 아래에 푸른 기가 도는 `input-line` 1px 선이 깔리고(하늘 배경 위에서 회색 선이 떠 보이지 않게), 선택된 탭 아래에서 `primary` 2px 밑줄이 `--motion-duration-base`·`--motion-ease`로 옆 탭으로 미끄러진다. 글자는 선택 시 `on-surface`(세미볼드 표현), 아니면 `placeholder`. 후보가 여럿이면 탭 줄은 화면 좌우 끝까지 여백 없이 닿는다. 후보가 여럿이면 탭 아래 가운데에 페이지 인디게이터를 둔다.
+- **Tabs(`components/ui/tabs`, 출발 안내 맨 위, 이전 Filter chip·세그먼티드 컨트롤):** 추천 / 지하철 우선 / 버스 우선 세 칸이 같은 너비인 밑줄 탭. 줄 아래에 `tab-line` 1px 선이 깔리고, 선택된 탭 아래에서 `primary` 2px 밑줄이 `--motion-duration-base`·`--motion-ease`로 옆 탭으로 미끄러진다. 글자는 선택 시 `on-surface`(세미볼드 표현), 아니면 `placeholder`. 후보가 여럿이면 탭 줄은 화면 좌우 끝까지 여백 없이 닿는다. 후보가 여럿이면 탭 아래 가운데에 페이지 인디게이터를 둔다.
 - **출발·도착 시각 카드:** 인디게이터 아래 `glass-strong` 카드(16px). 가운데 정렬로 "출발 / 도착" 작은 글자(caption, `muted-foreground`) 아래에 시각(time, 출발만 accent)을 놓고 둘 사이에 오른쪽 화살표를 둔다. "출발"·"도착" 글자와 시각 사이는 5px 띄운다. "약속 N분 전 도착" 문구는 쓰지 않는다. 추천이 아닌 안에서는 카드 맨 위(안쪽 6px 여백)에 컬러 헤더 띠(`accent-subtle` 배경, accent 글자, 10px 반경, 가운데 정렬)로 "추천보다 N분 일찍 나가야 해요"를 적는다. 지금 출발 안은 출발 자리에 "지금"을 적고, 약속에 늦을 때만 카드 아래 가운데에 accent 태그("N분 늦어요", accent-subtle 배경 + accent 글자)를 둔다. `DepartureTimeCard` 컴포넌트.
 - **로드맵 선:** 도착 기록마다 출발지에서 도착지까지 한 줄씩 이어 그린다. 지하철 구간은 역을 따라 실선, 걷기·버스 구간은 앞뒤 지점을 직선으로 이은 점선이다. 같은 `primary` 28% 투명이라 겹칠수록 진해진다.
 - **Glass card:** 홈의 출발지·도착지·약속 시각 칸, 이동 중 카드, 안내 내역 항목, 로드맵 통계가 쓴다. `glass`(또는 `glass-strong`) + 16px 반경. 코드에서는 `glass`, `glass-strong` 유틸리티로 쓴다.
