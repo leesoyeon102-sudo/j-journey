@@ -96,7 +96,11 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
     <div className="space-y-3">
       <section className="glass-strong rounded-nav p-5" aria-label="이동 중인 경로">
         {arrivable ? (
-          <p className="text-heading font-medium">도착하셨나요?</p>
+          <p className="text-heading font-medium">
+            시간이 다 됐어요
+            <br />
+            <span>도착하셨나요?</span>
+          </p>
         ) : (
           // 가장 크게 읽혀야 하는 것: 도착 시각. 이미 출발했으므로 출발 시각보다 도착 시각이 제목이다.
           <p className="text-time font-medium">
