@@ -128,15 +128,15 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           </div>
         </div>
 
-        {/* 장소는 보조 정보. 이름 줄이 길어져도 라벨과 첫 줄 글자 기준선이 맞도록 baseline으로 정렬한다. */}
-        <dl className="mt-5 space-y-2 border-t border-border pt-4">
-          <div className="flex items-baseline gap-3">
-            <dt className="w-12 shrink-0 text-caption text-muted-foreground">출발지</dt>
-            <dd className="min-w-0 text-body">{origin}</dd>
+        {/* 출발지·도착지: 옅은 회색 박스 둘로 나눠 각각 가운데 정렬 */}
+        <dl className="mt-5 grid grid-cols-2 gap-2">
+          <div className="flex min-w-0 flex-col items-center gap-1 rounded-input bg-muted px-3 py-3 text-center">
+            <dt className="text-caption text-muted-foreground">출발지</dt>
+            <dd className="min-w-0 text-body font-medium">{origin}</dd>
           </div>
-          <div className="flex items-baseline gap-3">
-            <dt className="w-12 shrink-0 text-caption text-muted-foreground">도착지</dt>
-            <dd className="min-w-0 text-body">{destination}</dd>
+          <div className="flex min-w-0 flex-col items-center gap-1 rounded-input bg-muted px-3 py-3 text-center">
+            <dt className="text-caption text-muted-foreground">도착지</dt>
+            <dd className="min-w-0 text-body font-medium">{destination}</dd>
           </div>
         </dl>
 
