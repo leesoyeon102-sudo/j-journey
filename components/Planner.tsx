@@ -858,7 +858,7 @@ const DAY = { weekday: "평일", saturday: "토요일", sunday: "일요일" } as
 const PlanView = memo(function PlanView({ plan, delta = 0 }: { plan: Plan; delta?: number }) {
   return (
     <>
-      <section className="px-5 pb-[26px]">
+      <section className="px-5 pb-4">
         {/* 추천이 아닌 안에서만: 추천과 출발 시각이 얼마나 다른지 */}
         {/* 놓쳐서 지금 위치에서 다시 찾은 안은 출발 자리에 "지금". 약속에 늦을 때만 태그로 알린다. */}
         <DepartureTimeCard
