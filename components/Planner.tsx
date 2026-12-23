@@ -12,6 +12,7 @@ import DepartureTimeCard from "./DepartureTimeCard";
 import Header from "./Header";
 import LocationPicker from "./LocationPicker";
 import PlanFilter, { type PlanTab } from "./PlanFilter";
+import EmptyState from "./EmptyState";
 import PlanSlider from "./PlanSlider";
 import SkyBackdrop from "./SkyBackdrop";
 import ThemeColor from "./ThemeColor";
@@ -454,9 +455,11 @@ export default function Planner() {
     const departed = Boolean(current.departedAt);
     // 외출을 예약한 뒤에도 예약한 안 하나만 보여준다.
     const reserved = Boolean(current.reservedLeaveAt);
-    // 출발 전에는 고른 칩의 안들을 보여주고(추천은 하나), 칩에 해당하는 경로가 없으면 지금 안 하나만 보여준다.
-    const choices = !done && !departed && !reserved && groups ? (tab === "recommended" ? [groups.recommended] : groups[tab]) : [];
+    // 출발 전에는 고른 탭의 안들을 보여준다(추천은 하나). 탭은 경로가 없는 종류도 눌리고, 그때는 안내 가능한 경로가 없다는 빈 상태를 보여 준다.
+    const canFilter = !done && !departed && !reserved && Boolean(groups);
+    const choices = canFilter && groups ? (tab === "recommended" ? [groups.recommended] : groups[tab]) : [];
     const filtering = choices.length > 0;
+    const emptyTab = canFilter && !filtering;
     const shown = filtering ? choices : [current.plan];
     const active = shown[Math.min(page, shown.length - 1)];
     // 출발까지 30분 넘게 남았으면(내일 약속이거나, 당일이라도 여유가 있으면) "출발할게요" 대신 "외출 예약하기"를 보여 준다.
@@ -578,26 +581,22 @@ export default function Planner() {
         <div className="h-4" />
 
         {/* 칩 필터: 추천 / 지하철 우선 / 버스 우선. 출발하기 전에만 보인다. */}
-        {filtering && groups && (
-          <PlanFilter
-            value={tab}
-            onChange={changeTab}
-            unavailable={{ subway: groups.subway.length === 0, bus: groups.bus.length === 0 }}
-            count={shown.length}
-            page={Math.min(page, shown.length - 1)}
-          />
+        {canFilter && <PlanFilter value={tab} onChange={changeTab} count={emptyTab ? 0 : shown.length} page={Math.min(page, shown.length - 1)} />}
+
+        {emptyTab ? (
+          <EmptyState title="안내 가능한 경로가 없어요" description="다른 탭에서 경로를 확인해 보세요" />
+        ) : (
+          <PlanSlider page={Math.min(page, shown.length - 1)} onPageChange={setPage} resetKey={`${current.id}:${tab}`}>
+            {shown.map((plan, i) => (
+              <article key={i}>
+                <PlanView plan={plan} delta={filtering && groups && plan !== groups.recommended ? groups.recommended.leaveAt - plan.leaveAt : 0} />
+              </article>
+            ))}
+          </PlanSlider>
         )}
 
-        <PlanSlider page={Math.min(page, shown.length - 1)} onPageChange={setPage} resetKey={`${current.id}:${tab}`}>
-          {shown.map((plan, i) => (
-            <article key={i}>
-              <PlanView plan={plan} delta={filtering && groups && plan !== groups.recommended ? groups.recommended.leaveAt - plan.leaveAt : 0} />
-            </article>
-          ))}
-        </PlanSlider>
-
         {/* 경로 아래 20px에 붙어 있다가, 경로가 길어 스크롤이 생기면 탭바 위에 달라붙는다. 빈 부분은 클릭이 아래 내용으로 지나간다. 뒤에는 흰색 그라데이션(아래 100% → 위 0%)을 깔아, 스크롤하면 내용이 버튼·예약 취소 글자와 겹쳐 묻히지 않게 한다. */}
-        {!done && (
+        {!done && !emptyTab && (
           <div className="pointer-events-none sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 bg-linear-to-t from-surface from-60% to-surface/0 px-5 pb-3 pt-8">
             <div className="pointer-events-auto">
               <TripActionButton

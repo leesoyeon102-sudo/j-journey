@@ -43,14 +43,6 @@ export const BusFirst: Story = {
   args: { value: "bus", count: 3, page: 0 },
 }
 
-// 버스 경로가 없으면 칸이 비활성
-export const BusUnavailable: Story = {
-  args: { unavailable: { bus: true } },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("tab", { name: "버스 우선" })).toBeDisabled()
-  },
-}
-
 // 눌러서 탭을 바꿀 수 있다
 export const Interactive: Story = {
   render: (args) => {
