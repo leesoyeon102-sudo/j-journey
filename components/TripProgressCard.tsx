@@ -104,7 +104,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
         ) : (
           // 가장 크게 읽혀야 하는 것: 도착 시각. 이미 출발했으므로 출발 시각보다 도착 시각이 제목이다. 위에 인사 한 줄.
           <div>
-            <p className="text-heading font-medium">즐거운 외출 되세요,</p>
+            <p className="text-subheading font-medium">즐거운 외출 되세요</p>
             <p className="text-time font-medium">
               <span className="font-bold tabular-nums text-brand">{fmt(arriveAt)}</span>
               <span className="ml-1 text-subheading font-medium text-on-surface">에 도착해요</span>
