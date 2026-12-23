@@ -96,7 +96,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
     <div className="space-y-3">
       <section className="glass-strong rounded-nav p-5" aria-label="이동 중인 경로">
         {arrivable ? (
-          <p className="text-heading font-medium">
+          <p className="text-[22px] leading-[1.39] font-medium">
             시간이 다 됐어요
             <br />
             <span>도착하셨나요?</span>
@@ -106,9 +106,9 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
           <div>
             <p className="text-time font-medium">
               <span className="font-bold tabular-nums text-brand">{fmt(arriveAt)}</span>
-              <span className="ml-1 text-subheading font-medium text-on-surface">에 도착해요</span>
+              <span className="ml-1 text-[20px] leading-[1.33] font-medium text-on-surface">에 도착해요</span>
             </p>
-            <p className="text-subheading font-medium">즐거운 하루 되세요</p>
+            <p className="text-[20px] leading-[1.33] font-medium">즐거운 하루 되세요</p>
           </div>
         )}
 
