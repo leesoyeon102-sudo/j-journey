@@ -21,7 +21,7 @@ export default function DepartureTimeCard({ depart, arrive, lateMin, header }: P
         ) : (
           header && <p className="rounded-input bg-accent-subtle px-4 py-[9px] text-center text-caption text-brand">{header}</p>
         )}
-        <div className="flex items-center justify-center gap-6 px-4 py-5 text-center">
+        <div className="flex items-center justify-center gap-6 px-4 pb-4 pt-5 text-center">
           <div>
             <p className="text-caption text-muted-foreground">출발</p>
             <p className="mt-[5px] text-time font-bold text-brand">{depart}</p>
