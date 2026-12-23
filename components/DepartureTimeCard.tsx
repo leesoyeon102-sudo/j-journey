@@ -10,14 +10,14 @@ interface Props {
   header?: string;
 }
 
-/** 출발 안내의 시각 카드: 출발 → 도착을 가운데 정렬로 놓는다. 약속에 늦으면 맨 위 헤더가 빨강(danger-subtle)으로 바뀐다. */
+/** 출발 안내의 시각 카드: 출발 → 도착을 가운데 정렬로 놓는다. 약속에 늦으면 맨 위 헤더가 빨강(late)으로 바뀐다. */
 export default function DepartureTimeCard({ depart, arrive, lateMin, header }: Props) {
   const late = lateMin !== undefined && lateMin > 0;
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="glass-strong w-full rounded-nav p-1.5">
         {late ? (
-          <p className="rounded-input bg-danger-subtle px-4 py-2.5 text-center text-caption text-on-danger">{lateMin}분 늦어요</p>
+          <p className="rounded-input bg-late/10 px-4 py-2.5 text-center text-caption text-late">{lateMin}분 늦어요</p>
         ) : (
           header && <p className="rounded-input bg-accent-subtle px-4 py-2.5 text-center text-caption text-brand">{header}</p>
         )}

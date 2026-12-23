@@ -34,6 +34,7 @@ colors:
   danger: "#FF5A5E"
   danger-subtle: "#FFEFEF"
   on-danger: "#45192F"
+  late: "#E1213E"
   success: "#22B35E"
   success-subtle: "#E9F7EF"
   sky: "#3D8BEB"
@@ -324,6 +325,7 @@ components:
 - **sky-pale (#D6E8FB):** 홈이 아닌 화면(안내, 안내 내역, 로드맵)의 맨 위에서 흰색으로 풀리는 연한 하늘. 유리 면이 흰 바탕에 묻히지 않도록 뒤에 깔아 둔다.
 - **sun (#FFD9A8):** 하늘 한쪽에 번지는 노을빛. 배경 장식으로만 쓰고 글자·아이콘·버튼에는 쓰지 않는다. 파랑 하나로는 단조로워 보이는 하늘에 온기를 주는 두 번째 색이다.
 - **glass (#FFFFFF 50%) / glass-strong (#FFFFFF 86%) / glass-border (#FFFFFF 70%):** 블러 반투명 면. 입력 칸·카드·칩은 `glass`, 글자가 많이 올라가는 면(탭바·팝업·상세 카드·위쪽 내비게이션)은 `glass-strong`을 쓴다. 테두리는 `glass-border` 1px, 뒤를 흐리는 정도는 20px(`blur-glass`).
+- **late (#E1213E):** 약속에 늦는다는 "N분 늦어요" 헤더 띠의 글자색이고, 배경은 같은 색 10%. danger보다 짙어서 글자로 써도 읽히므로 이 헤더 전용 예외로만 쓴다.
 - **danger (#FF5A5E):** 삭제·오류 같은 위험 신호. 채움으로만 쓰고(`danger-subtle`은 같은 색 10%), 그 위의 글자는 `on-danger`(#45192F, 진한 자주)로 둔다. 코랄색 글자는 대비가 부족하다.
 
 ## Typography
@@ -389,7 +391,7 @@ components:
 - **Dialog·Alert·시각 선택 창:** `glass-strong` 중앙 패널(16px). 뒤 화면은 `on-surface` 15% 오버레이와 약한 블러로 물린다. 닫기 버튼 기본 제공.
 - **Tabs(`components/ui/tabs`, 출발 안내 맨 위, 이전 Filter chip·세그먼티드 컨트롤):** 추천 / 지하철 우선 / 버스 우선 세 칸이 같은 너비인 밑줄 탭. 줄 아래에 `tab-line` 1px 선이 깔리고, 선택된 탭 아래에서 `primary` 2px 밑줄이 `--motion-duration-base`·`--motion-ease`로 옆 탭으로 미끄러진다. 글자는 선택 시 `on-surface`(세미볼드 표현), 아니면 `placeholder`. 후보가 여럿이면 탭 줄은 화면 좌우 끝까지 여백 없이 닿는다. 후보가 여럿이면 탭 아래 가운데에 페이지 인디게이터를 둔다. 경로가 없는 종류의 탭도 비활성으로 두지 않고 눌리며, 누르면 탭 아래에 빈 상태(`EmptyState`)를 보여 준다. 이때는 "출발할게요" 같은 하단 버튼도 숨긴다.
 - **빈 상태(`EmptyState`):** 보여 줄 내용이 없을 때 가운데에 두는 안내. 제목(body-md, Medium) "안내 가능한 경로가 없어요", 그 아래 설명(body, `muted-foreground`) "다른 탭에서 경로를 확인해 보세요"를 가운데 정렬하고, 탭 아래 남는 화면(화면 높이 − 위 헤더·탭·아래 탭바 약 224px)의 세로 가운데에서 20px 위에 둔다.
-- **출발·도착 시각 카드:** 인디게이터 아래 `glass-strong` 카드(16px). 가운데 정렬로 "출발 / 도착" 작은 글자(caption, `muted-foreground`) 아래에 시각(time, 출발만 accent)을 놓고 둘 사이에 오른쪽 화살표를 둔다. "출발"·"도착" 글자와 시각 사이는 5px 띄운다. "약속 N분 전 도착" 문구는 쓰지 않는다. 추천이 아닌 안에서는 카드 맨 위(안쪽 6px 여백)에 컬러 헤더 띠(`accent-subtle` 배경, accent 글자, 10px 반경, 가운데 정렬)로 "추천보다 N분 일찍 나가야 해요"를 적는다. 약속에 늦으면 같은 자리의 헤더 띠가 빨강(`danger-subtle` 배경 + `on-danger` 글자)으로 바뀌어 "N분 늦어요"를 적고, 다른 헤더보다 우선한다. 코랄색 글자는 대비가 부족해서 글자는 `on-danger`를 쓴다. `DepartureTimeCard` 컴포넌트.
+- **출발·도착 시각 카드:** 인디게이터 아래 `glass-strong` 카드(16px). 가운데 정렬로 "출발 / 도착" 작은 글자(caption, `muted-foreground`) 아래에 시각(time, 출발만 accent)을 놓고 둘 사이에 오른쪽 화살표를 둔다. "출발"·"도착" 글자와 시각 사이는 5px 띄운다. "약속 N분 전 도착" 문구는 쓰지 않는다. 추천이 아닌 안에서는 카드 맨 위(안쪽 6px 여백)에 컬러 헤더 띠(`accent-subtle` 배경, accent 글자, 10px 반경, 가운데 정렬)로 "추천보다 N분 일찍 나가야 해요"를 적는다. 약속에 늦으면 같은 자리의 헤더 띠가 빨강(`late` #E1213E 글자 + 같은 색 10% 배경)으로 바뀌어 "N분 늦어요"를 적고, 다른 헤더보다 우선한다. `DepartureTimeCard` 컴포넌트.
 - **로드맵 선:** 도착 기록마다 출발지에서 도착지까지 한 줄씩 이어 그린다. 지하철 구간은 역을 따라 실선, 걷기·버스 구간은 앞뒤 지점을 직선으로 이은 점선이다. 같은 `primary` 28% 투명이라 겹칠수록 진해진다.
 - **Glass card:** 홈의 출발지·도착지·약속 시각 칸, 이동 중 카드, 안내 내역 항목, 로드맵 통계가 쓴다. `glass`(또는 `glass-strong`) + 16px 반경. 코드에서는 `glass`, `glass-strong` 유틸리티로 쓴다.
 - **Tab bar:** 화면 아래에 떠 있는 `glass` 막대(16px). 선택된 탭은 `glass-strong` 알약 위에 `primary` 글자·아이콘이다. 탭을 누르면 이 알약이 `--motion-duration-base` 동안 `--motion-ease`로 옆 탭으로 미끄러지고 글자·아이콘 색도 같이 바뀐다. 모션 줄이기 설정에서는 움직이지 않는다. 선택되지 않은 탭은 `tab-label`(#838B91) 글자에 `tab-icon`(#D2D5D9) 아이콘이다. 막대 뒤에는 `sky-pale`이 아래에서 위로 옅게 번져 유리가 보이게 한다.

@@ -61,6 +61,7 @@
   --color-danger: #ff5a5e;
   --color-danger-subtle: #ffefef;
   --color-on-danger: #45192f;
+  --color-late: #e1213e; /* "N분 늦어요" 헤더 띠 글자색(배경은 같은 색 10%) */
   --color-success: #22b35e;
   --color-success-subtle: #e9f7ef; /* success 10%를 흰 배경에 올린 색 */
   /* 하늘 + 블러 반투명 유리 */
