@@ -17,9 +17,9 @@ export default function DepartureTimeCard({ depart, arrive, lateMin, header }: P
     <div className="flex flex-col items-center gap-3">
       <div className="glass-strong w-full rounded-nav p-1.5">
         {late ? (
-          <p className="rounded-input bg-late/10 px-4 py-2.5 text-center text-caption text-late">{lateMin}분 늦어요</p>
+          <p className="rounded-input bg-late/10 px-4 py-3.5 text-center text-caption text-late">{lateMin}분 늦어요</p>
         ) : (
-          header && <p className="rounded-input bg-accent-subtle px-4 py-2.5 text-center text-caption text-brand">{header}</p>
+          header && <p className="rounded-input bg-accent-subtle px-4 py-3.5 text-center text-caption text-brand">{header}</p>
         )}
         <div className="flex items-center justify-center gap-6 px-4 py-5 text-center">
           <div>
