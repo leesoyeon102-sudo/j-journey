@@ -34,7 +34,7 @@ export const DepartNow: Story = {
   args: { depart: "14:20" },
 }
 
-// 약속에 늦으면 카드 아래에 태그
+// 약속에 늦으면 카드 맨 위 헤더 자리에 빨간 헤더
 export const Late: Story = {
   args: { depart: "14:20", lateMin: 7 },
   play: async ({ canvas }) => {
