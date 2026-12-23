@@ -324,7 +324,9 @@ export default function Planner() {
   // 출발 안내 화면이 떠 있는 동안에는 나갈 때 확인 창을 띄운다. (이미 출발했으면 이동 중 카드로 돌아올 수 있어 띄우지 않는다.)
   const showingResult = Boolean(current);
   // 출발했거나 외출을 예약해 둔 안내는 나가도 다시 열 수 있어서 확인 창을 띄우지 않는다.
-  const guardLeave = showingResult && !current?.departedAt && !current?.reservedLeaveAt;
+  // 이동 중인 다른 안내가 있을 때(놓쳐서 현재 위치에서 다시 찾아 조회만 한 안)도 나가면 홈의 이동 중 카드로 돌아오므로 띄우지 않는다.
+  const otherMoving = trips.some((t) => t.id !== current?.id && t.departedAt && t.status === "planned");
+  const guardLeave = showingResult && !current?.departedAt && !current?.reservedLeaveAt && !otherMoving;
   useEffect(() => {
     setLeaveGuard(guardLeave);
     return () => setLeaveGuard(false);
