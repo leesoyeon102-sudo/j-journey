@@ -430,16 +430,9 @@ export default function Planner() {
       setGroups(result.groups ?? groupPlans(result.plans));
       setTab("recommended");
       setPage(0);
-      // 놓친 이전 안내는 끝난 것으로 보고 바로 정리한다. 남겨 두면 뒤로 돌아간 홈에 옛 출발 시각의 이동 중 카드가 계속 보인다.
-      // 다만 거기까지 실제로 이동한 구간은 로드맵에 남도록, 지나온 부분을 잘라 새 안내에 이어 붙인다.
-      const interrupted = trips.filter((t) => t.departedAt && t.status === "planned");
-      const partials = interrupted.map((t) => ({ id: t.id, road: partialRoad(t, { lat: here.lat, lng: here.lng }) }));
-      for (const t of interrupted) {
-        removeTrip(t.id);
-        void cancelArrivalReminder(t.id);
-      }
+      // 이전 안내(이동 중 카드)는 여기서 지우지 않는다. 조회만 하고 "이어서 출발할게요"를 누르지 않으면 홈에 이동 중 카드가 그대로 남는다.
+      // 이전 안내를 정리하고 지나온 구간을 이어 붙이는 일은 새 안내로 출발할 때 한다. (depart)
       const next = addTrip(result.plan);
-      for (const p of partials) addRoadExtra(p.id, next.id, p.road);
       setActiveId(next.id);
       setEditing(false);
     } catch {
@@ -486,6 +479,9 @@ export default function Planner() {
       // 놓쳐서 다시 찾은 안으로 출발하면, 이동 중이던 이전 안내는 끝난 것으로 정리하고 도착 알림도 취소한다.
       for (const t of trips) {
         if (t.id !== current.id && t.departedAt && t.status === "planned") {
+          // 거기까지 실제로 이동한 구간은 로드맵에 남도록, 지나온 부분을 잘라 새 안내(출발지 = 다시 찾은 현재 위치)에 이어 붙인다.
+          const here = current.plan.originCoord;
+          if (current.plan.departNow && here) addRoadExtra(t.id, current.id, partialRoad(t, here));
           removeTrip(t.id);
           void cancelArrivalReminder(t.id);
         }
