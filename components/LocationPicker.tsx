@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { LocateFixedIcon, XIcon } from "lucide-react";
 import ThemeColor from "@/components/ThemeColor";
@@ -72,6 +72,8 @@ export default function LocationPicker({
   const [results, setResults] = useState<GeoResult[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState(false);
+  // 위치 확인 중이거나 확인 단계에서 사용자가 바로 주소를 검색했다면, 뒤늦게 도착한 위치 응답이 검색 결과 화면을 덮어쓰지 않게 한다.
+  const searchedRef = useRef(false);
 
   const resolvePosition = (): Promise<PickedLocation> => readCurrentPlace();
 
@@ -93,12 +95,12 @@ export default function LocationPicker({
       .then((p) => {
         if (cancelled) return;
         setFound(p);
-        setPhase("confirm");
+        if (!searchedRef.current) setPhase("confirm");
       })
       .catch((e: GeolocationPositionError) => {
         if (cancelled) return;
         setDenied(deniedMessage(e.code));
-        setPhase("denied");
+        if (!searchedRef.current) setPhase("denied");
       });
     return () => {
       cancelled = true;
@@ -108,6 +110,9 @@ export default function LocationPicker({
   async function search(e: React.FormEvent) {
     e.preventDefault();
     if (q.trim().length < 2) return;
+    // 위치 확인 단계에서 "아니에요, 주소로 검색할게요"를 누르지 않고 바로 검색해도 결과가 보이게 검색 화면으로 넘어간다.
+    searchedRef.current = true;
+    setPhase((p) => (p === "denied" ? p : "choose"));
     setSearching(true);
     setSearchError(false);
     try {
@@ -162,6 +167,7 @@ export default function LocationPicker({
           <button
             type="button"
             onClick={() => {
+              searchedRef.current = false;
               setPhase("locating");
               void locate();
             }}
