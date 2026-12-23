@@ -108,7 +108,7 @@ export default function TripProgressCard({ origin, destination, leaveAt, arriveA
               <span className="font-bold tabular-nums text-brand">{fmt(arriveAt)}</span>
               <span className="ml-1 text-subheading font-medium text-on-surface">에 도착해요</span>
             </p>
-            <p className="text-subheading font-medium">조심히 이동하세요</p>
+            <p className="text-subheading font-medium">즐거운 하루 되세요</p>
           </div>
         )}
 
